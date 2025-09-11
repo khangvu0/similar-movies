@@ -1,25 +1,28 @@
-// Import request module to make HTTP requests
-const request = require('request')
+//entry for frontend
+console.log('Client side js file is loaded');
 
-// Fetches the current weather using latitude & longitude
-const forecast = (latitude, longitude, callback) => {
-    const weatherAPIKey = ''
-    const url = `https://api.weatherstack.com/current?access_key=${weatherAPIKey}&query=${latitude},${longitude}&units=f`
+const weatherForm = document.getElementById('movie_form')
+const search = document.getElementById('movie_form-input')
+const movieContainer = document.getElementById('results')
 
-    // Makes an HTTP request to the Weatherstack API
-    // json: true tells request to parse JSON response automatically
-    request({ url, json: true}, (error, { body }) => {
-        if(error) {
-            callback('Unable to connect to weather service!', undefined)
-        }
-        else if (body.error){
-            callback('Unable to connect to find location!', undefined)
-        }
-        else {
-            callback(
-                undefined, 
-                `${body.current.weather_descriptions[0]}. It is currently ${body.current.temperature} degrees out. 
-                It feels like ${body.current.feelslike} degrees out. The humidity is ${body.current.humidity}%`)
-        }
+weatherForm.addEventListener('submit', (e) => {
+    e.preventDefault()
+
+    const movie = search.value
+
+    messageOne.textContent = 'Loading...'
+    messageOne.textContent = ''
+
+    // Fetch data from this URL THEN run this function
+    fetch(`http://localhost:3000/weather?address=${movie}`).then((response) => {
+        response.json().then((data) => {
+            if (data.error) {
+                messageOne.textContent = data.error
+            }
+            else {
+                messageOne.textContent = data.location
+                messageOne.textContent = data.forecast
+            }
+        })
     })
-}
+})
