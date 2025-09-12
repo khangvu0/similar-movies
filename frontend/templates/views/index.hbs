@@ -10,18 +10,20 @@
 </head>
 <body>
     {{>header}}
-    <h1 class="title">Find Similar Movies</h1>
-    <p class="directions">Enter in a movie title to get recommendations.</p>
+    <section class="form">
+        <h1 class="title">Find Similar Movies</h1>
+        <p class="directions">Enter in a movie title to get recommendations.</p>
 
-    <form id="movie_form" action="/search" method="get">
-        <label for="movie_form-input"></label>
-        <input id="movie_form-input" name="movie" placeholder="Movie title" />
-        <button id="searchBtn">Search</button>
-    </form>
+        <form id="movie_form" action="/search" method="get">
+            <label for="movie_form-input"></label>
+            <input id="movie_form-input" name="movie" placeholder="Movie title" />
+            <button id="searchBtn">Search</button>
 
-    {{#if error}}
-      <p class="error">{{error}}</p>
-    {{/if}}
+            {{#if error}}
+            <p class="error">{{error}}</p>
+            {{/if}}
+        </form>
+    </section>
 
     {{#if mainMovie}}
     <section class="main-movie">
