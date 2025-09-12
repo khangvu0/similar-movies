@@ -97,8 +97,12 @@ a {
 .main-movie,
 .similar-movies {
     padding: 1.5rem 1.5rem;
-    border-bottom: 2px solid #e0e0e0;
     max-width: 1800px;
+}
+
+.form,
+.main-movie {
+    border-bottom: 2px solid #e0e0e0;
 }
 
 .main {
@@ -266,7 +270,8 @@ a {
     bottom: 0;
     width: 100%;
     background-color: var(--footer-color);
-    padding: 1.25rem 1.5rem;
+    padding: 1.5rem 1.5rem;
+    border-top: 2px solid #e0e0e0;
 }
 
 .sign-up,
