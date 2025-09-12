@@ -96,17 +96,15 @@ a {
 .form,
 .main-movie,
 .similar-movies {
-  padding: 1.5rem 1.5rem;
-  border-bottom: 2px solid #e0e0e0;
-  max-width: 1200px;
-  margin: 0 auto;
+    padding: 1.5rem 1.5rem;
+    border-bottom: 2px solid #e0e0e0;
+    max-width: 1800px;
 }
 
-/*--------- Form Section --------*/
-.form {
+.main {
     flex-grow: 1;
 }
-
+/*--------- Form Section --------*/
 .title,
 .directions{
     display: flex;
@@ -118,16 +116,22 @@ a {
     font-size: 2rem;
 }
 
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
 .error {
     color: red;
 }
 
 #movie_form {
     display: flex;
-    flex-direction: column; /* stack input + button */
+    flex-direction: column;
     gap: 0.75rem;
-    width: 100%;
-    max-width: 400px;
+    width: 70vw;
+    min-width: 300px;
     margin: 0 auto;
     padding: 1rem;
 }
@@ -155,40 +159,44 @@ a {
 
 /*-------- Main Movie Section --------*/
 .main-movie h2 {
-  margin-bottom: 1rem;
+    margin-bottom: 1rem;
 }
 
 .main-movie .movie-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    text-align: center;
 }
 
 .main-movie img {
-  width: 80vw;
-  max-width: 400px;
-  height: auto;
-  border-radius: 8px;
+    width: 80vw;
+    flex: 1;
+    border-radius: 8px;
 }
 
 .movie-info {
-  width: 100%;
-  color: var(--text-color);
-  line-height: 1.5;
+    flex: 1;
+    width: 100%;
+    color: var(--text-color);
+    line-height: 1.5;
 }
 
 .movie-info h3 {
-  font-size: 1.25rem;
+    font-size: 1.25rem;
 }
 
 .movie-info .description {
-  font-size: 1.1rem;
-  padding-top: 0.5rem;
+    font-size: 1.1rem;
+    padding-top: 0.5rem;
 }
 
 /*------ Similar Movies Section ------*/
+.similar-movies h2 {
+    margin-bottom: 1rem;
+}
+
 .movies-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -223,12 +231,36 @@ a {
 }
 
 .movies-grid img {
-  width: 100%;
-  max-height: 230px;
-  border-radius: 10px;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
 }
 
+/*------ Pagination ------*/
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+}
 
+.pagination a {
+    padding: 0.5rem 1rem;
+    background-color: var(--main-color);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.pagination a:hover {
+    background-color: var(--secondary-color);
+}
+
+.pagination span {
+    font-weight: 500;
+}
 /*-------------------- Footer --------------------*/
 .footer {
     bottom: 0;
@@ -268,6 +300,10 @@ a {
     font-size: 0.8rem;
 }
 
+.copyright p {
+    text-align: center;
+}
+
 .copyright a {
     text-decoration: underline;
     color: #707070;
@@ -284,10 +320,21 @@ a {
         font-size: 1rem;
     }
 
+    .form,
+    .main-movie,
+    .similar-movies {
+        padding: 2rem 1.5rem;
+    }
+
      #movie_form {
-        flex-direction: row; /* side-by-side */
         gap: 0.5rem;
         max-width: 80vw;
+        width: 80vw;
+    }
+
+    .input-container {
+        flex-direction: row;
+        gap: 0.5rem;
     }
 
     #movie_form-input {
@@ -298,6 +345,11 @@ a {
     #movie_form button {
         width: unset; 
         padding: 0.5rem 1.5rem;
+        margin-top: unset;
+    }
+
+    .error {
+        margin-left: 1rem;
     }
 
     .main-movie .movie-card {
@@ -305,19 +357,26 @@ a {
         align-items: flex-start;
         text-align: left;
         gap: 1.5rem;
+        padding: 0 2rem;
     }
 
     .main-movie img {
-        max-width: 425px;
-        flex-shrink: 0;
+        width: 50vw;
+        height: auto;
+        max-width: 500px;
+        max-height: 760px;
     }
 
     .movie-info {
-        flex: 1;
+        width: 40vw;
     }
 
     .movies-grid {
         grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+    }
+
+    .social-media {
+        margin-top: 2rem;
     }
 }
 
@@ -331,10 +390,6 @@ a {
         font-size: 1rem;
     }
 
-    #movie_form {
-        gap: 1rem;
-    }
-
     #searchBtn {
         padding: 0.6rem 2rem;
         font-size: 1.1rem;
@@ -342,6 +397,13 @@ a {
 
     .main-movie .movie-card {
         gap: 2rem;
+    }
+
+    .main-movie img {
+        width: 30vw;
+        height: auto;
+        max-width: 600px;
+        max-height: 900px;
     }
 
     .movie-info h3 {
