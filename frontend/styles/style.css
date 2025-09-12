@@ -1,0 +1,171 @@
+/*-------------------- Google Font --------------------*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/*-------------------- Color Variables --------------------*/
+:root {
+    --main-color: #253746;
+    --secondary-color: #38546B;
+    --text-color: #333333;
+    --body-color: #ffffff;
+    --card-color: #f5f3ef;
+    --footer-color: #f6f6f6;
+
+    --font-logo: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+    --font-title: 'garamond-premier-pro', 'Poppins', sans-serif;
+    --font-text: 'DS Trade Gothic', 'Poppins', sans-serif;
+}
+
+/*-------------------- Base CSS Rules --------------------*/
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: var(--font-text)
+}
+
+html,
+body {
+    max-width: 1800px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+body {
+    position: relative;
+    top: 3rem;
+    background-color: var(--body-color);
+    color: var(--text-color);
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+/*-------------------- Header --------------------*/
+.header {
+    position: fixed;
+    width: 100vw;
+    max-width: 1800px;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    background-color: var(--body-color);
+}
+
+.nav {
+    height: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 1.5rem;
+    font-weight: 500;
+}
+
+.nav_logo {
+    color: var(--title-color);
+    font-family: var(--font-logo);
+    letter-spacing: 4px;
+}
+
+.nav_logo:hover {
+    color: var(--main-color);
+}
+
+.nav_list {
+    display: flex;
+}
+
+.nav_link {
+    padding-left: 1rem;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--title-color);
+    font-family: var(--font-text);
+}
+
+.nav_link:hover {
+    color: var(--secondary-color);
+}
+
+/*-------------------- Main --------------------*/
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    row-gap: 1rem;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 1rem;
+}
+
+.movie-card {
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+/* .movie-card img {
+    width: 20vw;
+    height: auto;
+    border-radius: 0.25rem;
+} */
+
+.movie-card .name,
+.movie-card .date {
+    color: var(--main-color);
+}
+
+.movie-card .name {
+    text-align: center;
+    font-size: 1rem;
+    font-family: var(--font-title);
+    margin: 0.5rem 0 0.25rem;
+    font-weight: 500;
+}
+
+.movie-card .description {
+    text-align: left;
+    font-size: 0.8rem;
+}
+
+
+
+
+
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.movies-grid img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+
+/*-------------------- Media Queries --------------------*/
+/* For tablet */
+@media screen and (min-width: 768px) {
+    .categories {
+        padding: 0 1rem;
+    }
+}
+
+/* For large devices */
+@media screen and (min-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+    }
+}

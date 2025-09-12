@@ -17,6 +17,6 @@ searchMovie('Thor', (error, movieId) => {
             date: movie.release_date,
             poster_path: movie.poster_path
             }));
-        console.log('Movie List: ', movieList);
+        console.log('Unsorted Movie List: ', movieList);
     })
 })

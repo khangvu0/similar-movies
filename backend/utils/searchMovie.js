@@ -19,10 +19,13 @@ const searchMovie = (title, callback) => {
             callback('Unable to find movie. Try another search.', undefined)
         }
         else {
-            // callback(undefined, {
-            //     id: body.results[0].id
-            // })
-            callback(undefined, body.results[0].id)
+            callback(undefined, {
+                title: body.results[0].title,
+                id: body.results[0].id,
+                description: body.results[0].overview,
+                date: body.results[0].release_date,
+                poster_path: body.results[0].poster_path
+            })
         }
     })
 }
