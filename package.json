@@ -4,7 +4,8 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "start": "node backend/server.js -e js,hbs"
+    "start": "node backend/server.js -e js,hbs",
+    "dev": "nodemon backend/server.js -e js,hbs"
   },
   "repository": {
     "type": "git",
@@ -22,5 +23,8 @@
     "express": "^5.1.0",
     "hbs": "^4.0.1",
     "request": "^2.88.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }

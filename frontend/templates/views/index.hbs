@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Similar Movies</title>
+    <title>SimiFlix</title>
     <link rel="icon" href="./images/video-camera.png">
     <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 </head>
 <body>
     {{>header}}
-    <h1>Find Similar Movies</h1>
+    <h1 class="title">Find Similar Movies</h1>
+    <p class="directions">Enter in a movie title to get recommendations.</p>
 
     <form id="movie_form" action="/search" method="get">
-        <label for="movie_form-input">Movie title</label>
-        <input id="movie_form-input" name="movie" placeholder="Enter a movie name" />
+        <label for="movie_form-input"></label>
+        <input id="movie_form-input" name="movie" placeholder="Movie title" />
         <button id="searchBtn">Search</button>
     </form>
 
@@ -22,15 +24,17 @@
     {{/if}}
 
     {{#if mainMovie}}
-      <section class="main-movie">
+    <section class="main-movie">
         <h2>Your Movie</h2>
         <div class="movie-card">
-          <img src="https://image.tmdb.org/t/p/w500/{{mainMovie.poster_path}}" alt="{{mainMovie.title}}" />
-          <h3>{{mainMovie.title}}</h3>
-          <p class="date">{{mainMovie.date}}</p>
-          <p class="description">{{mainMovie.description}}</p>
+            <img src="https://image.tmdb.org/t/p/w500/{{mainMovie.poster_path}}" alt="{{mainMovie.title}}" />
+             <div class="movie-info">
+                <h3>{{mainMovie.title}}</h3>
+                <p class="date">{{mainMovie.date}}</p>
+                <p class="description">{{mainMovie.description}}</p>
+            </div>
         </div>
-      </section>
+    </section>
     {{/if}}
 
     {{#if similarMovies}}
@@ -50,5 +54,6 @@
     {{/if}}
 
     {{>footer}}
+    <script src="/frontend/src/app.js"></script>
 </body>
 </html>

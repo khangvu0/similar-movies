@@ -6,11 +6,10 @@
     --main-color: #253746;
     --secondary-color: #38546B;
     --text-color: #333333;
-    --body-color: #ffffff;
+    --body-color: #f6f6f6;
     --card-color: #f5f3ef;
     --footer-color: #f6f6f6;
 
-    --font-logo: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
     --font-title: 'garamond-premier-pro', 'Poppins', sans-serif;
     --font-text: 'DS Trade Gothic', 'Poppins', sans-serif;
 }
@@ -55,6 +54,7 @@ a {
     top: 0;
     z-index: 100;
     background-color: var(--body-color);
+    border-bottom: 1px solid #e0e0e0;;
 }
 
 .nav {
@@ -68,8 +68,7 @@ a {
 
 .nav_logo {
     color: var(--title-color);
-    font-family: var(--font-logo);
-    letter-spacing: 4px;
+    font-family: var(--font-title);
 }
 
 .nav_logo:hover {
@@ -93,25 +92,97 @@ a {
 }
 
 /*-------------------- Main --------------------*/
-.results {
+.title,
+.directions{
+    display: flex;
+    justify-content: center;
+}
+
+#movie_form {
+    display: flex;
+    flex-direction: column; /* stack input + button */
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+#movie_form input {
+    padding: 0.5rem 1rem;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#movie_form button {
+    padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  width: 100%;
+}
+
+.main-movie,
+.similar-movies {
+  padding: 1.5rem 1.5rem;
+  border-bottom: 2px solid #e0e0e0;
+  max-width: 1200px; /* keeps content centered on wide screens */
+  margin: 0 auto;
+}
+
+/*--------------- Main Movie ---------------*/
+.main-movie h2 {
+  margin-bottom: 1rem;
+}
+
+.main-movie .movie-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.main-movie img {
+  width: 80vw;
+  max-width: 400px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.movie-info {
+  width: 100%;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+.movie-info h3 {
+  font-size: 1.25rem;
+}
+
+.movie-info .description {
+  font-size: 0.95rem;
+}
+
+/*------------- Similar Movies -------------*/
+.movies-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     row-gap: 1rem;
-    border-bottom: 2px solid #e0e0e0;
     padding-bottom: 1rem;
 }
 
-.movie-card {
+.similar-movies .movie-card {
     border-radius: 0.5rem;
     padding: 0.5rem;
     text-align: center;
 }
-
-/* .movie-card img {
-    width: 20vw;
-    height: auto;
-    border-radius: 0.25rem;
-} */
 
 .movie-card .name,
 .movie-card .date {
@@ -126,21 +197,11 @@ a {
     font-weight: 500;
 }
 
-.movie-card .description {
+.movies-grid .description {
     text-align: left;
     font-size: 0.8rem;
-}
-
-
-
-
-
-
-.movies-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
-  padding: 1rem;
+    overflow-y: auto;
+    max-height: 9rem;
 }
 
 .movies-grid img {
@@ -149,23 +210,140 @@ a {
 }
 
 
+/*-------------------- Footer --------------------*/
+.footer {
+    bottom: 0;
+    width: 100%;
+    background-color: var(--footer-color);
+    padding: 1.25rem 1.5rem;
+}
+
+.sign-up,
+.socials {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.footer p {
+    font-size: 0.75rem;
+}
+
+.app-store,
+.social-media {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.app-store {
+    margin-bottom: 1rem;
+}
+
+.social-media img {
+    width: 30px;
+    height: 30px;
+}
+
+.copyright {
+    color: #707070;
+    font-size: 0.8rem;
+}
+
+.copyright a {
+    text-decoration: underline;
+    color: #707070;
+}
+
 /*-------------------- Media Queries --------------------*/
 /* For tablet */
 @media screen and (min-width: 768px) {
-    .categories {
-        padding: 0 1rem;
+    .nav_logo {
+        font-size: 1.5rem;
+    }
+
+    .nav_link {
+        font-size: 1rem;
+    }
+
+     #movie_form {
+        flex-direction: row; /* side-by-side */
+        gap: 0.5rem;
+        max-width: 80vw;
+    }
+
+    #movie_form-input {
+        width: unset;
+        flex: 1;
+    }
+
+    #movie_form button {
+        width: unset; 
+        padding: 0.5rem 1.5rem;
+    }
+
+    .main-movie .movie-card {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1.5rem;
+    }
+
+    .main-movie img {
+        max-width: 425px;
+        flex-shrink: 0;
+    }
+
+    .movie-info {
+        flex: 1;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
     }
 }
 
 /* For large devices */
 @media screen and (min-width: 1024px) {
-    .product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+    .nav_logo {
+        font-size: 1.5rem;
+    }
+
+    .nav_link {
+        font-size: 1rem;
+    }
+
+    #movie_form {
+        gap: 1rem;
+    }
+
+    #searchBtn {
+        padding: 0.6rem 2rem;
+        font-size: 1.1rem;
+    }
+
+    .main-movie .movie-card {
+        gap: 2rem;
+    }
+
+    .movie-info h3 {
+        font-size: 1.5rem;
+    }
+
+    .movie-info .description {
+        font-size: 1rem;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
     }
 }
 
-@media screen and (min-width: 1440px) {
-    .product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+@media screen and (min-width: 1800px) {
+    html {
+        margin: 0 auto;
+    }
+    .header {
+        position: sticky;
+        margin: 0 auto;
     }
 }
